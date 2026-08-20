@@ -1,0 +1,260 @@
+import type {
+  IdentificationResponse,
+  IcaoData,
+} from "../model/identification";
+import "../css/Identification.css";
+
+const genderVi = (g?: string | null): string => {
+  if (!g) return "";
+
+  const up = g.toUpperCase();
+
+  if (up === "MALE" || up === "M") return "Nam";
+  if (up === "FEMALE" || up === "F") return "Nữ";
+
+  return g;
+};
+
+const toDataUrl = (b64?: string | null): string | null => {
+  if (!b64) return null;
+
+  return b64.startsWith("data:")
+    ? b64
+    : `data:image/jpeg;base64,${b64}`;
+};
+
+const normalize = (icao: IcaoData) => {
+  const d = icao.dg13;
+
+  return {
+    idCardNo: d?.idCardNo || icao.docNumber || "",
+    name: d?.name || icao.name || "",
+    dateOfBirth: d?.dateOfBirth || "",
+    gender: d?.gender || genderVi(icao.gender),
+
+    nationality: d?.nationality || "",
+    ethnic: d?.ethnic || "",
+    religion: d?.religion || "",
+
+    placeOfOrigin: d?.placeOfOrigin || "",
+    residenceAddress: d?.residenceAddress || "",
+    identification: d?.personalSpecificIdentification || "",
+
+    dateOfIssuance: d?.dateOfIssuance || "",
+    dateOfExpiry: d?.dateOfExpiry || "",
+
+    fatherName: d?.fatherName || "",
+    motherName: d?.motherName || "",
+    spouseName: d?.spouseName || "",
+
+    oldIdCardNumber: d?.oldIdCardNumber || "",
+  };
+};
+
+interface RowItemProps {
+  label: string;
+  value?: string | null;
+  span?: boolean;
+}
+
+/** A compact label/value row used inside the identity card. */
+const RowItem = ({ label, value, span = false }: RowItemProps) => {
+  if (!value) return null;
+
+  return (
+    <div className={`id-row ${span ? "id-row--span" : ""}`}>
+      <span className="id-row-label">{label}</span>
+      <span className="id-row-value">{value}</span>
+    </div>
+  );
+};
+
+interface CheckRowProps {
+  label: string;
+  detail?: string;
+  success: boolean;
+}
+
+/** A single verification line with a pass/fail marker, used in the check panel. */
+const CheckRow = ({ label, detail, success }: CheckRowProps) => {
+  return (
+    <div className={`check-row ${success ? "is-pass" : "is-fail"}`}>
+      <span className="check-row-icon">{success ? "✓" : "✕"}</span>
+
+      <div className="check-row-text">
+        <span className="check-row-label">{label}</span>
+        {detail && <span className="check-row-detail">{detail}</span>}
+      </div>
+
+      <span className="check-row-status">
+        {success ? "Hợp lệ" : "Không hợp lệ"}
+      </span>
+    </div>
+  );
+};
+
+interface Props {
+  data: IdentificationResponse;
+  onReset: () => void;
+}
+
+const Identification = ({ data, onReset }: Props) => {
+  const icao = data.icaoResponse?.data;
+
+  if (!icao) {
+    return (
+      <div className="identification-empty">
+        <div className="empty-icon">!</div>
+
+        <h2>Không đọc được thông tin từ thẻ</h2>
+
+        <p>Vui lòng kiểm tra lại thẻ và thiết bị đọc.</p>
+
+        <button className="identification-refresh" onClick={onReset}>
+          Làm mới
+        </button>
+      </div>
+    );
+  }
+
+  const info = normalize(icao);
+
+  const faceUrl = toDataUrl(icao.faceImage);
+
+  const validation = icao.validationResult;
+
+  const rar = icao.rarCheckDsResponse;
+
+  const hasFamily =
+    info.fatherName || info.motherName || info.spouseName;
+
+  return (
+    <div className="identification">
+      {/* =========================
+          SUCCESS BANNER
+      ========================= */}
+
+      <div className="result-banner">
+        <span className="result-banner-icon">✓</span>
+        XÁC THỰC THÀNH CÔNG
+      </div>
+
+      {/* =========================
+          HEADER
+      ========================= */}
+
+      <div className="identification-header">
+        <button className="identification-refresh" onClick={onReset}>
+          Làm mới
+        </button>
+      </div>
+
+      {/* =========================
+          MAIN: ID CARD + CHECKS
+      ========================= */}
+
+      <div className="identification-main">
+        {/* IDENTITY CARD */}
+
+        <div className="id-card">
+          <div className="id-card-top">
+            <div className="photo-wrapper">
+              {faceUrl ? (
+                <img src={faceUrl} alt="Ảnh chân dung" className="face-image" />
+              ) : (
+                <div className="face-placeholder">Không có ảnh</div>
+              )}
+            </div>
+
+            <div className="id-card-rows">
+              <RowItem label="Họ và tên" value={info.name} />
+              <RowItem label="Số Căn cước" value={info.idCardNo} />
+              <RowItem label="Ngày cấp" value={info.dateOfIssuance} />
+
+              <RowItem label="Ngày sinh" value={info.dateOfBirth} />
+              <RowItem label="Có giá trị đến" value={info.dateOfExpiry} />
+
+              <RowItem label="Giới tính" value={info.gender} />
+              <RowItem label="Quốc tịch" value={info.nationality} />
+
+              <RowItem label="Dân tộc" value={info.ethnic} />
+              <RowItem label="Tôn giáo" value={info.religion} />
+            </div>
+          </div>
+
+          <div className="id-card-divider" />
+
+          <div className="id-card-rows id-card-rows--full">
+            <RowItem label="Quê quán" value={info.placeOfOrigin} span />
+            <RowItem
+              label="Nơi thường trú"
+              value={info.residenceAddress}
+              span
+            />
+            <RowItem
+              label="Đặc điểm nhận dạng"
+              value={info.identification}
+              span
+            />
+            <RowItem
+              label="Số giấy tờ cũ"
+              value={info.oldIdCardNumber}
+            />
+          </div>
+
+          {hasFamily && (
+            <>
+              <div className="id-card-divider" />
+
+              <div className="id-card-rows">
+                <RowItem label="Họ tên cha" value={info.fatherName} />
+                <RowItem label="Họ tên mẹ" value={info.motherName} />
+                <RowItem label="Họ tên vợ/chồng" value={info.spouseName} />
+              </div>
+            </>
+          )}
+        </div>
+
+        {/* VERIFICATION PANEL */}
+
+        {(validation || rar) && (
+          <div className="verify-panel">
+            <h3 className="verify-panel-title">Kiểm tra tính xác thực</h3>
+            <p className="verify-panel-subtitle">
+              Kết quả kiểm tra dữ liệu trên chip của thẻ căn cước
+            </p>
+
+            <div className="verify-panel-list">
+              {validation && (
+                <>
+                  <CheckRow
+                    label="Xác thực chip (AA)"
+                    success={validation.aa}
+                  />
+                  <CheckRow
+                    label="Xác thực dữ liệu (PA)"
+                    success={validation.pa}
+                  />
+                  <CheckRow
+                    label="Xác thực CA"
+                    success={validation.ca}
+                  />
+                </>
+              )}
+
+              {rar && (
+                <CheckRow
+                  label="Chữ ký Bộ Công an"
+                  detail="Xác thực ký số"
+                  success={rar.responds.result}
+                />
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default Identification;

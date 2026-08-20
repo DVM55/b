@@ -1,5 +1,5 @@
 {
-  "name": "demo",
+  "name": "app-verify-identification",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -14,13 +14,16 @@
     "dist": "npm run build && electron-builder"
   },
   "dependencies": {
+    "axios": "^1.19.0",
     "react": "^19.2.8",
-    "react-dom": "^19.2.8"
+    "react-dom": "^19.2.8",
+    "react-router-dom": "^7.18.2"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@types/react": "^19.2.17",
-    "@types/react-dom": "^19.2.3",
+    "@types/node": "^26.2.0",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.4",
     "@vitejs/plugin-react": "^6.0.4",
     "electron": "^43.4.1",
     "electron-builder": "^26.15.3",
@@ -28,20 +31,45 @@
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.3",
     "globals": "^17.7.0",
+    "typescript": "^7.0.2",
     "vite": "^8.2.0"
   },
   "build": {
     "appId": "com.demo.app",
-    "productName": "Demo Electron",
+    "productName": "App Verify Identification",
+
     "directories": {
       "output": "C:/electron-build"
     },
+
     "files": [
       "dist/**/*",
-      "electron/**/*"
+      "electron/**/*",
+      "package.json"
     ],
+
+    "extraResources": [
+      {
+        "from": "server",
+        "to": "server"
+      },
+      {
+        "from": "runtime/node.exe",
+        "to": "runtime/node.exe"
+      }
+    ],
+
+    "asar": true,
+
     "win": {
       "target": "nsis"
+    },
+
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
     }
   }
 }

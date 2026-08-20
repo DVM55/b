@@ -1,35 +1,31 @@
-const express = require('express');
-const { errorHandler } = require("./middleware/errorHandler");
+require("dotenv").config();
 
-// dataDir do main truyền vào qua biến môi trường.
-// Chạy standalone (npm run dev) thì fallback về ./data.
-const dataDir = process.env.APP_DATA_DIR || require('path').join(__dirname, '../../data');
+const express = require("express");
+const { errorHandler } = require("./middleware/errorHandler");
+const cors = require("cors");
 
 const routes = require("./router");
 
 const api = express();
+
 api.use(express.json());
 
-api.use('/api', routes);
+api.use(cors());
+
+api.use("/api", routes);
 
 api.use(errorHandler);
 
-// port 0 = OS cấp port trống, tránh xung đột
-const server = api.listen(0, '127.0.0.1', () => {
-  const { port } = server.address();
-  console.log(`[server] listening on ${port}`);
+const PORT = process.env.PORT;
+const HOST = process.env.HOST;
 
-  if (process.parentPort) {
-    process.parentPort.postMessage({ type: 'ready', port });
-  }
+const server = api.listen(PORT, HOST, () => {
+  console.log(`[server] listening on ${HOST}:${PORT}`);
 });
 
-server.on('error', (err) => {
-  if (process.parentPort) {
-    process.parentPort.postMessage({ type: 'error', message: err.message });
-  }
-  process.exit(1);
+// Electron/Main process yêu cầu BE dừng
+process.on("SIGTERM", () => {
+  server.close(() => {
+    process.exit(0);
+  });
 });
-
-// Thoát sạch khi main gọi kill()
-process.on('SIGTERM', () => server.close(() => process.exit(0)));

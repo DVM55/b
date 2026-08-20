@@ -1,0 +1,517 @@
+/* =====================================================
+   ROOT
+===================================================== */
+
+.identification {
+  width: 100%;
+  min-height: 100%;
+  padding: 0 42px 40px;
+  color: #172033;
+  font-family: -apple-system, "Segoe UI", "Inter", Roboto, "Be Vietnam Pro",
+    sans-serif;
+}
+
+
+/* =====================================================
+   SUCCESS BANNER
+===================================================== */
+
+.result-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 14px 42px;
+  margin: 0 -42px 22px;
+
+  border-radius: 0;
+
+  background: linear-gradient(135deg, #17a962, #0f9153);
+  box-shadow: 0 6px 18px rgba(15, 145, 83, 0.25);
+
+  color: #ffffff;
+
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+}
+
+.result-banner-icon {
+  width: 24px;
+  height: 24px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.22);
+
+  font-size: 13px;
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.identification-header {
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 30px;
+  padding-bottom: 22px;
+}
+
+.identification-header h1 {
+  margin: 0 0 6px;
+  font-size: 28px;
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  color: #101828;
+}
+
+.document-number {
+  color: #667085;
+  font-size: 15px;
+}
+
+.document-number strong {
+  color: #1769e0;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+
+/* =====================================================
+   REFRESH BUTTON
+===================================================== */
+
+.identification-refresh {
+  height: 44px;
+  padding: 0 21px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  border: 1px solid #d0d5dd;
+  border-radius: 9px;
+
+  background: #ffffff;
+  color: #344054;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.identification-refresh:hover {
+  background: #f8fbff;
+  border-color: #1769e0;
+  color: #1769e0;
+  transform: translateY(-1px);
+}
+
+.identification-refresh:active {
+  transform: translateY(0);
+}
+
+
+/* =====================================================
+   MAIN LAYOUT: ID CARD + VERIFY PANEL
+===================================================== */
+
+.identification-main {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  align-items: start;
+  gap: 26px;
+}
+
+
+/* =====================================================
+   IDENTITY CARD
+===================================================== */
+
+.id-card {
+  background: #ffffff;
+  border: 1px solid #e4e8ee;
+  border-radius: 14px;
+  padding: 26px 28px;
+
+  box-shadow: 0 4px 20px rgba(16, 24, 40, 0.05);
+}
+
+.id-card-top {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 28px;
+}
+
+.photo-wrapper {
+  width: 150px;
+  height: 190px;
+  overflow: hidden;
+
+  border-radius: 10px;
+
+  background: #f2f4f7;
+
+  border: 1px solid #e0e4ea;
+
+  box-shadow: 0 6px 16px rgba(16, 24, 40, 0.1);
+}
+
+.face-image {
+  width: 100%;
+  height: 100%;
+  display: block;
+
+  object-fit: cover;
+}
+
+.face-placeholder {
+  width: 100%;
+  height: 100%;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #98a2b3;
+
+  font-size: 13px;
+  font-weight: 500;
+  text-align: center;
+  padding: 0 10px;
+}
+
+.id-card-rows {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 24px;
+  row-gap: 14px;
+  align-content: start;
+}
+
+.id-card-rows--full {
+  margin-top: 4px;
+}
+
+.id-card-divider {
+  height: 1px;
+  margin: 22px 0;
+  background: #eaecf0;
+}
+
+.id-row {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.id-row--span {
+  grid-column: 1 / -1;
+}
+
+.id-row-label {
+  color: #1769e0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.id-row-value {
+  color: #101828;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+
+/* =====================================================
+   VERIFICATION PANEL
+===================================================== */
+
+.verify-panel {
+  background: #ffffff;
+  border: 1px solid #e4e8ee;
+  border-radius: 14px;
+  padding: 22px 22px 8px;
+
+  box-shadow: 0 4px 20px rgba(16, 24, 40, 0.05);
+}
+
+.verify-panel-title {
+  margin: 0 0 4px;
+  color: #101828;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.verify-panel-subtitle {
+  margin: 0 0 18px;
+  color: #98a2b3;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.verify-panel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-bottom: 14px;
+}
+
+.check-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 12px 14px;
+  border-radius: 9px;
+
+  background: #f8fafc;
+  border: 1px solid #eef1f5;
+}
+
+.check-row.is-pass {
+  background: #f0fdf4;
+  border-color: #d3f3de;
+}
+
+.check-row.is-fail {
+  background: #fef2f2;
+  border-color: #fbd8d8;
+}
+
+.check-row-icon {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.check-row.is-pass .check-row-icon {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.check-row.is-fail .check-row-icon {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.check-row-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.check-row-label {
+  color: #344054;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.check-row-detail {
+  color: #98a2b3;
+  font-size: 11.5px;
+}
+
+.check-row-status {
+  margin-left: auto;
+  flex-shrink: 0;
+
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.check-row.is-pass .check-row-status {
+  color: #15803d;
+}
+
+.check-row.is-fail .check-row-status {
+  color: #dc2626;
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.identification-footer {
+  display: flex;
+  justify-content: flex-end;
+
+  padding-top: 25px;
+}
+
+.footer-button {
+  min-width: 190px;
+}
+
+
+/* =====================================================
+   EMPTY
+===================================================== */
+
+.identification-empty {
+  min-height: 450px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+}
+
+.empty-icon {
+  width: 52px;
+  height: 52px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 18px;
+
+  border-radius: 50%;
+
+  background: #fff4ed;
+  color: #ea580c;
+
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.identification-empty h2 {
+  margin: 0;
+
+  color: #344054;
+
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.identification-empty p {
+  margin: 9px 0 22px;
+
+  color: #98a2b3;
+
+  font-size: 15px;
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 1000px) {
+  .identification {
+    padding: 0 25px 35px;
+  }
+
+  .result-banner {
+    padding: 14px 25px;
+    margin: 0 -25px 22px;
+  }
+
+  .identification-main {
+    grid-template-columns: 1fr;
+  }
+
+  .id-card-top {
+    grid-template-columns: 130px minmax(0, 1fr);
+  }
+}
+
+
+@media (max-width: 700px) {
+  .identification {
+    padding: 0 18px 30px;
+  }
+
+  .result-banner {
+    padding: 14px 18px;
+    margin: 0 -18px 22px;
+  }
+
+  .identification-header {
+    align-items: flex-start;
+  }
+
+  .identification-header h1 {
+    font-size: 24px;
+  }
+
+  .id-card,
+  .verify-panel {
+    padding: 20px;
+  }
+
+  .id-card-top {
+    grid-template-columns: 1fr;
+  }
+
+  .photo-wrapper {
+    width: 130px;
+    height: 165px;
+  }
+
+  .id-card-rows {
+    grid-template-columns: 1fr;
+  }
+
+  .id-row--span {
+    grid-column: auto;
+  }
+}
+
+
+@media (max-width: 520px) {
+  .identification-header {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .identification-header h1 {
+    font-size: 22px;
+  }
+
+  .identification-refresh {
+    width: 100%;
+  }
+
+  .identification-footer {
+    justify-content: stretch;
+  }
+
+  .footer-button {
+    width: 100%;
+  }
+}
