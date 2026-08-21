@@ -1,8 +1,12 @@
 import type {
   IdentificationResponse,
   IcaoData,
+  SendIdentificationRequest,
 } from "../model/identification";
 import "../css/Identification.css";
+
+import { sendIdentification } from "../service/identification.service";
+import { useState } from "react";
 
 const genderVi = (g?: string | null): string => {
   if (!g) return "";
@@ -14,6 +18,8 @@ const genderVi = (g?: string | null): string => {
 
   return g;
 };
+
+const DEVICE_ID = "MK1";
 
 const toDataUrl = (b64?: string | null): string | null => {
   if (!b64) return null;
@@ -98,7 +104,132 @@ interface Props {
   onReset: () => void;
 }
 
+type Status = "loading" | "error" | "success";
+
 const Identification = ({ data, onReset }: Props) => {
+  const [status, setStatus] = useState<Status>("loading");
+  const [message, setMessage] = useState("Đang gửi thông tin...");
+
+  const buildSendIdentificationRequest = (
+    data: IdentificationResponse,
+    deviceId: string
+  ): SendIdentificationRequest | null => {
+    const icao = data.icaoResponse?.data;
+
+    if (!icao) {
+      return null;
+    }
+
+    const dg13 = icao.dg13;
+
+    if (!dg13) {
+      return null;
+    }
+
+    const sex = (() => {
+      const gender = dg13.gender;
+
+      if (gender === "Nam") {
+        return "M";
+      }
+
+      if (gender === "Nữ") {
+        return "F";
+      }
+
+      return "M";
+    })();
+
+    const extraInfo = JSON.stringify({
+      validationResult: icao.validationResult
+        ? {
+            aa: icao.validationResult.aa,
+            pa: icao.validationResult.pa,
+            ca: icao.validationResult.ca,
+          }
+        : null,
+
+      rarResponse: icao.rarCheckDsResponse
+        ? {
+            result: icao.rarCheckDsResponse.responds.result,
+            signature: icao.rarCheckDsResponse.signature,
+          }
+        : null,
+    });
+
+    const policyAgreement = JSON.stringify({
+      time: new Date().toLocaleString("sv-SE", {
+        timeZone: "Asia/Ho_Chi_Minh",
+      }),
+      content: "Tôi đã đọc và đồng ý với chính sách xử lý dữ liệu cá nhân",
+      number: dg13.idCardNo || "",
+      ref: "https://softdreams.vn/chinh-sach-bao-mat/",
+    });
+
+    return {
+      id: crypto.randomUUID() || "",
+      deviceId,
+
+      nfcImg: icao.faceImage|| "",
+
+      policyAgreement,
+
+      extraInfo,
+
+      type: "MK1",
+
+      number: dg13.idCardNo || "",
+      name: dg13.name || "",
+      dob: dg13.dateOfBirth || "",
+      sex,
+
+      nationality: "VNM",
+
+      doe: dg13.dateOfExpiry || "",
+
+      por: dg13.placeOfOrigin || "",
+
+      poo: dg13.residenceAddress || "",
+
+      religion: dg13.religion || "",
+
+      nation: dg13.ethnic || "",
+
+      registerDate: dg13.dateOfIssuance || "",
+
+      symbol: dg13.personalSpecificIdentification || "",
+
+      father: dg13.fatherName || "",
+      mother: dg13.motherName || "",
+      couple: dg13.spouseName || "",
+
+      identity: dg13.idCardNo || "",
+    };
+  };
+
+  const sendIdentificationNFC = async () => {
+    try {
+      setStatus("loading");
+      setMessage("Đang gửi thông tin...");
+
+      const request = buildSendIdentificationRequest(data, DEVICE_ID);
+
+      if (!request) {
+        throw new Error("Không có dữ liệu định danh");
+      }
+
+      await sendIdentification(request);
+
+      setStatus("success");
+      setMessage("Gửi thông tin thành công");
+    } catch (error: any) {
+      setStatus("error");
+      setMessage(
+        error.response?.data?.message || error.message || "Có lỗi xảy ra. Vui lòng thử lại."
+      );
+    }
+  };
+
   const icao = data.icaoResponse?.data;
 
   if (!icao) {

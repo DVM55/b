@@ -85,3 +85,36 @@ export interface ValidationResult {
   pa: boolean;
   ca: boolean;
 }
+
+export interface SendIdentificationRequest {
+  id: string;
+  deviceId: string;
+  nfcImg: string;
+  policyAgreement: string;
+  extraInfo?: string;
+  type?: string;
+
+  number: string;
+  name: string;
+  dob: string;
+  sex: 'M' | 'F';
+  nationality: string;
+  doe: string;
+
+  por?: string;
+  poo: string;
+
+  religion?: string;
+  nation?: string;
+  registerDate?: string;
+  symbol?: string;
+
+  father?: string;
+  mother?: string;
+  couple?: string;
+  identity?: string;
+}
+
+export interface SendIdentificationResponse {
+  id: string;
+}
