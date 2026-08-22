@@ -42,21 +42,12 @@
       "output": "C:/electron-build"
     },
 
+    "afterPack": "scripts/after-pack.cjs",
+
     "files": [
       "dist/**/*",
       "electron/**/*",
       "package.json"
-    ],
-
-    "extraResources": [
-      {
-        "from": "server",
-        "to": "server"
-      },
-      {
-        "from": "runtime/node.exe",
-        "to": "runtime/node.exe"
-      }
     ],
 
     "asar": true,

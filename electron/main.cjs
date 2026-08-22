@@ -1,56 +1,56 @@
-const { app, BrowserWindow } = require('electron');
-const path = require('path');
-const { spawn } = require('child_process');
+const { app, BrowserWindow } = require("electron");
+const path = require("path");
+const { spawn } = require("child_process");
 
-let mainWindow;
-let backendProcess;
+let mainWindow = null;
+let backendProcess = null;
 
 function startBackend() {
   let nodePath;
   let serverPath;
 
   if (app.isPackaged) {
-    // =========================
-    // PRODUCTION
-    // =========================
     nodePath = path.join(
       process.resourcesPath,
-      'runtime',
-      'node.exe'
+      "runtime",
+      "node.exe"
     );
 
     serverPath = path.join(
       process.resourcesPath,
-      'server',
-      'index.js'
+      "server",
+      "index.js"
     );
   } else {
-    // =========================
-    // DEVELOPMENT
-    // =========================
     nodePath = process.execPath;
 
     serverPath = path.join(
       __dirname,
-      '..',
-      'server',
-      'index.js'
+      "..",
+      "server",
+      "index.js"
     );
   }
 
-  console.log('Node:', nodePath);
-  console.log('Server:', serverPath);
+  const serverDirectory = path.dirname(serverPath);
+
+  console.log("=================================");
+  console.log("Starting backend...");
+  console.log("Node:", nodePath);
+  console.log("Server:", serverPath);
+  console.log("CWD:", serverDirectory);
+  console.log("=================================");
 
   const spawnOptions = {
-    cwd: path.dirname(serverPath),
+    cwd: serverDirectory,
     windowsHide: app.isPackaged,
-    stdio: app.isPackaged ? 'ignore' : 'inherit'
+    stdio: "pipe"
   };
 
   if (!app.isPackaged) {
     spawnOptions.env = {
       ...process.env,
-      ELECTRON_RUN_AS_NODE: '1'
+      ELECTRON_RUN_AS_NODE: "1"
     };
   }
 
@@ -60,19 +60,48 @@ function startBackend() {
     spawnOptions
   );
 
-  backendProcess.on('error', (error) => {
-    console.error('Backend error:', error);
+  backendProcess.stdout.on("data", (data) => {
+    console.log(`[BACKEND] ${data.toString()}`);
   });
 
-  backendProcess.on('exit', (code) => {
-    console.log('Backend exited:', code);
+  backendProcess.stderr.on("data", (data) => {
+    console.error(`[BACKEND ERROR] ${data.toString()}`);
   });
+
+  backendProcess.on("error", (error) => {
+    console.error("[BACKEND SPAWN ERROR]", error);
+  });
+
+  backendProcess.on("exit", (code, signal) => {
+    console.log(
+      `[BACKEND EXIT] code=${code}, signal=${signal}`
+    );
+
+    backendProcess = null;
+  });
+}
+
+function stopBackend() {
+  if (!backendProcess) {
+    return;
+  }
+
+  console.log("Stopping backend...");
+
+  try {
+    backendProcess.kill();
+  } catch (error) {
+    console.error("Error stopping backend:", error);
+  }
+
+  backendProcess = null;
 }
 
 function createWindow() {
   mainWindow = new BrowserWindow({
     width: 1366,
     height: 768,
+
     webPreferences: {
       contextIsolation: true,
       nodeIntegration: false
@@ -82,31 +111,27 @@ function createWindow() {
   let indexPath;
 
   if (app.isPackaged) {
-    // =========================
-    // FRONTEND TRONG app.asar
-    // =========================
     indexPath = path.join(
       app.getAppPath(),
-      'dist',
-      'index.html'
+      "dist",
+      "index.html"
     );
   } else {
-    // =========================
-    // DEVELOPMENT
-    // =========================
     indexPath = path.join(
       __dirname,
-      '..',
-      'dist',
-      'index.html'
+      "..",
+      "dist",
+      "index.html"
     );
   }
 
-  console.log('Frontend:', indexPath);
+  console.log("Frontend:", indexPath);
 
   mainWindow.loadFile(indexPath);
 
-  mainWindow.on('closed', () => {
+  mainWindow.webContents.openDevTools();
+
+  mainWindow.on("closed", () => {
     mainWindow = null;
   });
 }
@@ -116,15 +141,12 @@ app.whenReady().then(() => {
   createWindow();
 });
 
-app.on('before-quit', () => {
-  if (backendProcess) {
-    backendProcess.kill();
-    backendProcess = null;
-  }
+app.on("before-quit", () => {
+  stopBackend();
 });
 
-app.on('window-all-closed', () => {
-  if (process.platform !== 'darwin') {
+app.on("window-all-closed", () => {
+  if (process.platform !== "darwin") {
     app.quit();
   }
 });
