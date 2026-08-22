@@ -6,8 +6,15 @@
   width: 100%;
   min-height: 100%;
   padding: 0 42px 40px;
+
   color: #172033;
-  font-family: -apple-system, "Segoe UI", "Inter", Roboto, "Be Vietnam Pro",
+
+  font-family:
+    -apple-system,
+    "Segoe UI",
+    "Inter",
+    Roboto,
+    "Be Vietnam Pro",
     sans-serif;
 }
 
@@ -26,8 +33,15 @@
 
   border-radius: 0;
 
-  background: linear-gradient(135deg, #17a962, #0f9153);
-  box-shadow: 0 6px 18px rgba(15, 145, 83, 0.25);
+  background:
+    linear-gradient(
+      135deg,
+      #17a962,
+      #0f9153
+    );
+
+  box-shadow:
+    0 6px 18px rgba(15, 145, 83, 0.25);
 
   color: #ffffff;
 
@@ -58,19 +72,29 @@
 
 .identification-header {
   width: 100%;
+
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
+
   gap: 30px;
+
   padding-bottom: 22px;
+}
+
+.identification-header-info {
+  min-width: 0;
 }
 
 .identification-header h1 {
   margin: 0 0 6px;
+
   font-size: 28px;
   line-height: 1.25;
+
   font-weight: 800;
   letter-spacing: -0.4px;
+
   color: #101828;
 }
 
@@ -87,15 +111,94 @@
 
 
 /* =====================================================
+   HEADER ACTIONS
+===================================================== */
+
+.identification-header-actions {
+  display: flex;
+  align-items: center;
+
+  gap: 10px;
+
+  flex-shrink: 0;
+}
+
+
+/* =====================================================
+   SEND BUTTON
+===================================================== */
+
+.identification-send {
+  height: 44px;
+
+  padding: 0 21px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border: 1px solid #1769e0;
+  border-radius: 9px;
+
+  background: #1769e0;
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 4px 10px rgba(23, 105, 224, 0.16);
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.identification-send:hover {
+  background: #1557c0;
+  border-color: #1557c0;
+
+  box-shadow:
+    0 6px 15px rgba(23, 105, 224, 0.23);
+
+  transform: translateY(-1px);
+}
+
+.identification-send:active {
+  transform: translateY(0);
+}
+
+.identification-send:disabled {
+  opacity: 0.65;
+
+  cursor: not-allowed;
+
+  box-shadow: none;
+
+  transform: none;
+}
+
+
+/* =====================================================
    REFRESH BUTTON
 ===================================================== */
 
 .identification-refresh {
   height: 44px;
+
   padding: 0 21px;
+
   display: inline-flex;
   align-items: center;
   justify-content: center;
+
   flex-shrink: 0;
 
   border: 1px solid #d0d5dd;
@@ -120,6 +223,7 @@
   background: #f8fbff;
   border-color: #1769e0;
   color: #1769e0;
+
   transform: translateY(-1px);
 }
 
@@ -129,14 +233,20 @@
 
 
 /* =====================================================
-   MAIN LAYOUT: ID CARD + VERIFY PANEL
+   MAIN LAYOUT
 ===================================================== */
 
 .identification-main {
   width: 100%;
+
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 320px;
+
+  grid-template-columns:
+    minmax(0, 1fr)
+    320px;
+
   align-items: start;
+
   gap: 26px;
 }
 
@@ -147,22 +257,30 @@
 
 .id-card {
   background: #ffffff;
+
   border: 1px solid #e4e8ee;
   border-radius: 14px;
+
   padding: 26px 28px;
 
-  box-shadow: 0 4px 20px rgba(16, 24, 40, 0.05);
+  box-shadow:
+    0 4px 20px rgba(16, 24, 40, 0.05);
 }
 
 .id-card-top {
   display: grid;
-  grid-template-columns: 150px minmax(0, 1fr);
+
+  grid-template-columns:
+    150px
+    minmax(0, 1fr);
+
   gap: 28px;
 }
 
 .photo-wrapper {
   width: 150px;
   height: 190px;
+
   overflow: hidden;
 
   border-radius: 10px;
@@ -171,12 +289,14 @@
 
   border: 1px solid #e0e4ea;
 
-  box-shadow: 0 6px 16px rgba(16, 24, 40, 0.1);
+  box-shadow:
+    0 6px 16px rgba(16, 24, 40, 0.1);
 }
 
 .face-image {
   width: 100%;
   height: 100%;
+
   display: block;
 
   object-fit: cover;
@@ -194,15 +314,26 @@
 
   font-size: 13px;
   font-weight: 500;
+
   text-align: center;
+
   padding: 0 10px;
 }
 
+
+/* =====================================================
+   IDENTITY ROWS
+===================================================== */
+
 .id-card-rows {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+
   column-gap: 24px;
   row-gap: 14px;
+
   align-content: start;
 }
 
@@ -212,14 +343,18 @@
 
 .id-card-divider {
   height: 1px;
+
   margin: 22px 0;
+
   background: #eaecf0;
 }
 
 .id-row {
   min-width: 0;
+
   display: flex;
   flex-direction: column;
+
   gap: 3px;
 }
 
@@ -229,17 +364,23 @@
 
 .id-row-label {
   color: #1769e0;
+
   font-size: 11px;
   font-weight: 700;
+
   letter-spacing: 0.6px;
+
   text-transform: uppercase;
 }
 
 .id-row-value {
   color: #101828;
+
   font-size: 15px;
   font-weight: 600;
+
   line-height: 1.4;
+
   word-break: break-word;
 }
 
@@ -250,23 +391,30 @@
 
 .verify-panel {
   background: #ffffff;
+
   border: 1px solid #e4e8ee;
   border-radius: 14px;
+
   padding: 22px 22px 8px;
 
-  box-shadow: 0 4px 20px rgba(16, 24, 40, 0.05);
+  box-shadow:
+    0 4px 20px rgba(16, 24, 40, 0.05);
 }
 
 .verify-panel-title {
   margin: 0 0 4px;
+
   color: #101828;
+
   font-size: 16px;
   font-weight: 700;
 }
 
 .verify-panel-subtitle {
   margin: 0 0 18px;
+
   color: #98a2b3;
+
   font-size: 12.5px;
   line-height: 1.5;
 }
@@ -274,19 +422,29 @@
 .verify-panel-list {
   display: flex;
   flex-direction: column;
+
   gap: 10px;
+
   padding-bottom: 14px;
 }
+
+
+/* =====================================================
+   CHECK ROW
+===================================================== */
 
 .check-row {
   display: flex;
   align-items: center;
+
   gap: 12px;
 
   padding: 12px 14px;
+
   border-radius: 9px;
 
   background: #f8fafc;
+
   border: 1px solid #eef1f5;
 }
 
@@ -303,6 +461,7 @@
 .check-row-icon {
   width: 26px;
   height: 26px;
+
   flex-shrink: 0;
 
   display: flex;
@@ -328,22 +487,26 @@
 .check-row-text {
   display: flex;
   flex-direction: column;
+
   min-width: 0;
 }
 
 .check-row-label {
   color: #344054;
+
   font-size: 13.5px;
   font-weight: 700;
 }
 
 .check-row-detail {
   color: #98a2b3;
+
   font-size: 11.5px;
 }
 
 .check-row-status {
   margin-left: auto;
+
   flex-shrink: 0;
 
   font-size: 12px;
@@ -360,18 +523,181 @@
 
 
 /* =====================================================
-   FOOTER
+   TOAST
 ===================================================== */
 
-.identification-footer {
-  display: flex;
-  justify-content: flex-end;
+.identification-toast {
+  position: fixed;
 
-  padding-top: 25px;
+  top: 24px;
+  right: 24px;
+
+  z-index: 9999;
+
+  width: min(
+    420px,
+    calc(100vw - 32px)
+  );
+
+  min-height: 68px;
+
+  display: flex;
+  align-items: center;
+
+  gap: 13px;
+
+  padding: 14px 16px;
+
+  background: #ffffff;
+
+  border: 1px solid #e4e7ec;
+
+  border-radius: 12px;
+
+  box-shadow:
+    0 12px 32px rgba(16, 24, 40, 0.14),
+    0 2px 6px rgba(16, 24, 40, 0.06);
+
+  animation:
+    identification-toast-in 0.25s ease-out;
 }
 
-.footer-button {
-  min-width: 190px;
+
+/* =====================================================
+   TOAST ICON
+===================================================== */
+
+.identification-toast-icon {
+  width: 34px;
+  height: 34px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  font-size: 15px;
+  font-weight: 800;
+}
+
+
+/* =====================================================
+   TOAST CONTENT
+===================================================== */
+
+.identification-toast-content {
+  min-width: 0;
+
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 3px;
+}
+
+.identification-toast-content strong {
+  color: #101828;
+
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.identification-toast-content span {
+  color: #667085;
+
+  font-size: 12.5px;
+  line-height: 1.45;
+
+  word-break: break-word;
+}
+
+
+/* =====================================================
+   TOAST LOADING
+===================================================== */
+
+.identification-toast.toast-loading {
+  border-left: 4px solid #1769e0;
+}
+
+.identification-toast.toast-loading
+.identification-toast-icon {
+  background: #eff6ff;
+  color: #1769e0;
+
+  animation:
+    identification-toast-spin
+    1s linear infinite;
+}
+
+
+/* =====================================================
+   TOAST SUCCESS
+===================================================== */
+
+.identification-toast.toast-success {
+  border-left: 4px solid #16a34a;
+}
+
+.identification-toast.toast-success
+.identification-toast-icon {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+
+/* =====================================================
+   TOAST ERROR
+===================================================== */
+
+.identification-toast.toast-error {
+  border-left: 4px solid #dc2626;
+}
+
+.identification-toast.toast-error
+.identification-toast-icon {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+
+/* =====================================================
+   TOAST CLOSE
+===================================================== */
+
+.identification-toast-close {
+  width: 28px;
+  height: 28px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 0;
+  border-radius: 6px;
+
+  background: transparent;
+  color: #98a2b3;
+
+  font-size: 21px;
+  line-height: 1;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.identification-toast-close:hover {
+  background: #f2f4f7;
+  color: #344054;
 }
 
 
@@ -384,6 +710,7 @@
 
   display: flex;
   flex-direction: column;
+
   align-items: center;
   justify-content: center;
 
@@ -428,7 +755,34 @@
 
 
 /* =====================================================
-   RESPONSIVE
+   ANIMATIONS
+===================================================== */
+
+@keyframes identification-toast-in {
+  from {
+    opacity: 0;
+    transform: translateX(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes identification-toast-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =====================================================
+   RESPONSIVE - 1000px
 ===================================================== */
 
 @media (max-width: 1000px) {
@@ -446,10 +800,21 @@
   }
 
   .id-card-top {
-    grid-template-columns: 130px minmax(0, 1fr);
+    grid-template-columns:
+      130px
+      minmax(0, 1fr);
+  }
+
+  .photo-wrapper {
+    width: 130px;
+    height: 165px;
   }
 }
 
+
+/* =====================================================
+   RESPONSIVE - 700px
+===================================================== */
 
 @media (max-width: 700px) {
   .identification {
@@ -493,9 +858,14 @@
 }
 
 
+/* =====================================================
+   RESPONSIVE - 520px
+===================================================== */
+
 @media (max-width: 520px) {
   .identification-header {
     flex-direction: column;
+
     gap: 18px;
   }
 
@@ -503,15 +873,28 @@
     font-size: 22px;
   }
 
+  .identification-header-actions {
+    width: 100%;
+  }
+
+  .identification-send,
   .identification-refresh {
-    width: 100%;
+    flex: 1;
   }
 
-  .identification-footer {
-    justify-content: stretch;
+  .identification-toast {
+    top: 14px;
+    right: 16px;
+    left: 16px;
+
+    width: auto;
   }
 
-  .footer-button {
-    width: 100%;
+  .check-row {
+    align-items: flex-start;
+  }
+
+  .check-row-status {
+    padding-top: 5px;
   }
 }

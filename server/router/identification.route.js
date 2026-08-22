@@ -6,7 +6,7 @@ const validate = require("../middleware/validate");
 const router = express.Router();
 
 router.post(
-  "/identification",
+  "/",
   validate(sendIdentificationSchema),
   identificationController.sendIdentification
 );

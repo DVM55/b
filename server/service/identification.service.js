@@ -1,13 +1,13 @@
 const axios = require("axios");
 require("dotenv").config();
-const { AppException } = require("./errorHandler");
+const { AppException } = require("../middleware/errorHandler");
 
 const sendIdentification = async (req) => {
 
     const token = await getAuthentication();
 
     const response = await axios.post(
-        `${process.env.URL-EKYC}/api/identification`,
+        `${process.env["URL-EKYC"]}/api/nfc-scanner/send-data`,
         req.body,
         {
             headers: {
@@ -29,7 +29,7 @@ const sendIdentification = async (req) => {
 
 const getAuthentication = async () => {
   const response = await axios.post(
-    `${process.env.URL-EKYC}/api/authenticate`,
+    `${process.env["URL-EKYC"]}/api/authenticate`,
     {
       username: process.env.USERNAME,
       password: process.env.PASSWORD,

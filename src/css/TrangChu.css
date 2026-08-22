@@ -304,58 +304,42 @@ body {
   font-weight: 600;
 }
 
-/* =========================
-   ACTION GROUP
-========================= */
-
-.action-group {
-  margin-top: 27px;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  gap: 10px;
-}
-
-/* =========================
-   VERIFY BUTTON
-========================= */
-
 .verify-button {
   height: 48px;
-
   padding: 0 27px;
-
-  margin-top: 27px;
-
   display: inline-flex;
   align-items: center;
   justify-content: center;
-
   border: none;
   border-radius: 10px;
-
   background: linear-gradient(
     135deg,
     #1769e0,
     #1555b8
   );
-
   color: #ffffff;
-
   font-size: 14px;
   font-weight: 600;
-
   cursor: pointer;
-
   box-shadow:
     0 7px 18px rgba(23, 105, 224, 0.22);
-
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease,
     background 0.2s ease;
+}
+
+/* Chỉ tạo khoảng cách cho nút xác thực đơn */
+.content > .verify-button {
+  margin-top: 27px;
+}
+
+.action-group {
+  margin-top: 27px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
 }
 
 .verify-button:hover {

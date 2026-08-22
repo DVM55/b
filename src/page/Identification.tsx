@@ -3,10 +3,10 @@ import type {
   IcaoData,
   SendIdentificationRequest,
 } from "../model/identification";
-import "../css/Identification.css";
 
+import "../css/Identification.css";
 import { sendIdentification } from "../service/identification.service";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 const genderVi = (g?: string | null): string => {
   if (!g) return "";
@@ -63,7 +63,6 @@ interface RowItemProps {
   span?: boolean;
 }
 
-/** A compact label/value row used inside the identity card. */
 const RowItem = ({ label, value, span = false }: RowItemProps) => {
   if (!value) return null;
 
@@ -81,15 +80,21 @@ interface CheckRowProps {
   success: boolean;
 }
 
-/** A single verification line with a pass/fail marker, used in the check panel. */
 const CheckRow = ({ label, detail, success }: CheckRowProps) => {
   return (
     <div className={`check-row ${success ? "is-pass" : "is-fail"}`}>
-      <span className="check-row-icon">{success ? "✓" : "✕"}</span>
+      <span className="check-row-icon">
+        {success ? "✓" : "✕"}
+      </span>
 
       <div className="check-row-text">
         <span className="check-row-label">{label}</span>
-        {detail && <span className="check-row-detail">{detail}</span>}
+
+        {detail && (
+          <span className="check-row-detail">
+            {detail}
+          </span>
+        )}
       </div>
 
       <span className="check-row-status">
@@ -104,11 +109,24 @@ interface Props {
   onReset: () => void;
 }
 
-type Status = "loading" | "error" | "success";
+type Status = "idle" | "loading" | "error" | "success";
 
 const Identification = ({ data, onReset }: Props) => {
-  const [status, setStatus] = useState<Status>("loading");
-  const [message, setMessage] = useState("Đang gửi thông tin...");
+  const [status, setStatus] = useState<Status>("idle");
+  const [message, setMessage] = useState("");
+
+  useEffect(() => {
+    if (!message || (status !== "success" && status !== "error")) {
+      return;
+    }
+
+    const timer = setTimeout(() => {
+      setMessage("");
+      setStatus("idle");
+    }, 5000);
+
+    return () => clearTimeout(timer);
+  }, [message, status]);
 
   const buildSendIdentificationRequest = (
     data: IdentificationResponse,
@@ -161,16 +179,21 @@ const Identification = ({ data, onReset }: Props) => {
       time: new Date().toLocaleString("sv-SE", {
         timeZone: "Asia/Ho_Chi_Minh",
       }),
-      content: "Tôi đã đọc và đồng ý với chính sách xử lý dữ liệu cá nhân",
+
+      content:
+        "Tôi đã đọc và đồng ý với chính sách xử lý dữ liệu cá nhân",
+
       number: dg13.idCardNo || "",
+
       ref: "https://softdreams.vn/chinh-sach-bao-mat/",
     });
 
     return {
       id: crypto.randomUUID() || "",
+
       deviceId,
 
-      nfcImg: icao.faceImage|| "",
+      nfcImg: icao.faceImage || "",
 
       policyAgreement,
 
@@ -181,6 +204,7 @@ const Identification = ({ data, onReset }: Props) => {
       number: dg13.idCardNo || "",
       name: dg13.name || "",
       dob: dg13.dateOfBirth || "",
+
       sex,
 
       nationality: "VNM",
@@ -212,7 +236,10 @@ const Identification = ({ data, onReset }: Props) => {
       setStatus("loading");
       setMessage("Đang gửi thông tin...");
 
-      const request = buildSendIdentificationRequest(data, DEVICE_ID);
+      const request = buildSendIdentificationRequest(
+        data,
+        DEVICE_ID
+      );
 
       if (!request) {
         throw new Error("Không có dữ liệu định danh");
@@ -224,8 +251,11 @@ const Identification = ({ data, onReset }: Props) => {
       setMessage("Gửi thông tin thành công");
     } catch (error: any) {
       setStatus("error");
+
       setMessage(
-        error.response?.data?.message || error.message || "Có lỗi xảy ra. Vui lòng thử lại."
+        error.response?.data?.message ||
+          error.message ||
+          "Có lỗi xảy ra. Vui lòng thử lại."
       );
     }
   };
@@ -239,9 +269,15 @@ const Identification = ({ data, onReset }: Props) => {
 
         <h2>Không đọc được thông tin từ thẻ</h2>
 
-        <p>Vui lòng kiểm tra lại thẻ và thiết bị đọc.</p>
+        <p>
+          Vui lòng kiểm tra lại thẻ và thiết bị đọc.
+        </p>
 
-        <button className="identification-refresh" onClick={onReset}>
+        <button
+          type="button"
+          className="identification-refresh"
+          onClick={onReset}
+        >
           Làm mới
         </button>
       </div>
@@ -257,80 +293,156 @@ const Identification = ({ data, onReset }: Props) => {
   const rar = icao.rarCheckDsResponse;
 
   const hasFamily =
-    info.fatherName || info.motherName || info.spouseName;
+    info.fatherName ||
+    info.motherName ||
+    info.spouseName;
 
   return (
     <div className="identification">
-      {/* =========================
+
+      {/* =================================================
           SUCCESS BANNER
-      ========================= */}
+      ================================================= */}
 
       <div className="result-banner">
-        <span className="result-banner-icon">✓</span>
+        <span className="result-banner-icon">
+          ✓
+        </span>
+
         XÁC THỰC THÀNH CÔNG
       </div>
 
-      {/* =========================
-          HEADER
-      ========================= */}
-
       <div className="identification-header">
-        <button className="identification-refresh" onClick={onReset}>
-          Làm mới
-        </button>
+
+        <div className="identification-header-info">
+          <h1>Thông tin định danh</h1>
+        </div>
+
+        <div className="identification-header-actions">
+
+          <button
+            type="button"
+            className="identification-send"
+            onClick={sendIdentificationNFC}
+            disabled={status === "loading"}
+          >
+            {status === "loading"
+              ? "Đang gửi..."
+              : "Gửi thông tin"}
+          </button>
+
+          <button
+            type="button"
+            className="identification-refresh"
+            onClick={onReset}
+          >
+            Làm mới
+          </button>
+
+        </div>
       </div>
 
-      {/* =========================
-          MAIN: ID CARD + CHECKS
-      ========================= */}
-
       <div className="identification-main">
-        {/* IDENTITY CARD */}
+
+        {/* =================================================
+            IDENTITY CARD
+        ================================================= */}
 
         <div className="id-card">
+
           <div className="id-card-top">
+
             <div className="photo-wrapper">
               {faceUrl ? (
-                <img src={faceUrl} alt="Ảnh chân dung" className="face-image" />
+                <img
+                  src={faceUrl}
+                  alt="Ảnh chân dung"
+                  className="face-image"
+                />
               ) : (
-                <div className="face-placeholder">Không có ảnh</div>
+                <div className="face-placeholder">
+                  Không có ảnh
+                </div>
               )}
             </div>
 
             <div className="id-card-rows">
-              <RowItem label="Họ và tên" value={info.name} />
-              <RowItem label="Số Căn cước" value={info.idCardNo} />
-              <RowItem label="Ngày cấp" value={info.dateOfIssuance} />
 
-              <RowItem label="Ngày sinh" value={info.dateOfBirth} />
-              <RowItem label="Có giá trị đến" value={info.dateOfExpiry} />
+              <RowItem
+                label="Họ và tên"
+                value={info.name}
+              />
 
-              <RowItem label="Giới tính" value={info.gender} />
-              <RowItem label="Quốc tịch" value={info.nationality} />
+              <RowItem
+                label="Số Căn cước"
+                value={info.idCardNo}
+              />
 
-              <RowItem label="Dân tộc" value={info.ethnic} />
-              <RowItem label="Tôn giáo" value={info.religion} />
+              <RowItem
+                label="Ngày cấp"
+                value={info.dateOfIssuance}
+              />
+
+              <RowItem
+                label="Ngày sinh"
+                value={info.dateOfBirth}
+              />
+
+              <RowItem
+                label="Có giá trị đến"
+                value={info.dateOfExpiry}
+              />
+
+              <RowItem
+                label="Giới tính"
+                value={info.gender}
+              />
+
+              <RowItem
+                label="Quốc tịch"
+                value={info.nationality}
+              />
+
+              <RowItem
+                label="Dân tộc"
+                value={info.ethnic}
+              />
+
+              <RowItem
+                label="Tôn giáo"
+                value={info.religion}
+              />
+
             </div>
           </div>
 
           <div className="id-card-divider" />
 
           <div className="id-card-rows id-card-rows--full">
-            <RowItem label="Quê quán" value={info.placeOfOrigin} span />
+
+            <RowItem
+              label="Quê quán"
+              value={info.placeOfOrigin}
+              span
+            />
+
             <RowItem
               label="Nơi thường trú"
               value={info.residenceAddress}
               span
             />
+
             <RowItem
               label="Đặc điểm nhận dạng"
               value={info.identification}
               span
             />
+
             <RowItem
               label="Số giấy tờ cũ"
               value={info.oldIdCardNumber}
             />
+
           </div>
 
           {hasFamily && (
@@ -338,34 +450,54 @@ const Identification = ({ data, onReset }: Props) => {
               <div className="id-card-divider" />
 
               <div className="id-card-rows">
-                <RowItem label="Họ tên cha" value={info.fatherName} />
-                <RowItem label="Họ tên mẹ" value={info.motherName} />
-                <RowItem label="Họ tên vợ/chồng" value={info.spouseName} />
+
+                <RowItem
+                  label="Họ tên cha"
+                  value={info.fatherName}
+                />
+
+                <RowItem
+                  label="Họ tên mẹ"
+                  value={info.motherName}
+                />
+
+                <RowItem
+                  label="Họ tên vợ/chồng"
+                  value={info.spouseName}
+                />
+
               </div>
             </>
           )}
-        </div>
 
-        {/* VERIFICATION PANEL */}
+        </div>
 
         {(validation || rar) && (
           <div className="verify-panel">
-            <h3 className="verify-panel-title">Kiểm tra tính xác thực</h3>
+
+            <h3 className="verify-panel-title">
+              Kiểm tra tính xác thực
+            </h3>
+
             <p className="verify-panel-subtitle">
-              Kết quả kiểm tra dữ liệu trên chip của thẻ căn cước
+              Kết quả kiểm tra dữ liệu trên chip
+              của thẻ căn cước
             </p>
 
             <div className="verify-panel-list">
+
               {validation && (
                 <>
                   <CheckRow
                     label="Xác thực chip (AA)"
                     success={validation.aa}
                   />
+
                   <CheckRow
                     label="Xác thực dữ liệu (PA)"
                     success={validation.pa}
                   />
+
                   <CheckRow
                     label="Xác thực CA"
                     success={validation.ca}
@@ -380,12 +512,47 @@ const Identification = ({ data, onReset }: Props) => {
                   success={rar.responds.result}
                 />
               )}
+
             </div>
           </div>
         )}
+
       </div>
+
+      {message && (status === "success" || status === "error") && (
+        <div className={`identification-toast toast-${status}`}>
+
+          <div className="identification-toast-icon">
+            {status === "success" && "✓"}
+            {status === "error" && "✕"}
+          </div>
+
+          <div className="identification-toast-content">
+            <strong>
+              {status === "success" && "Thành công"}
+              {status === "error" && "Gửi thất bại"}
+            </strong>
+
+            <span>{message}</span>
+          </div>
+
+          <button
+            type="button"
+            className="identification-toast-close"
+            onClick={() => {
+              setMessage("");
+              setStatus("idle");
+            }}
+          >
+            ×
+          </button>
+
+        </div>
+      )}
+
     </div>
   );
 };
 
 export default Identification;
+
