@@ -129,8 +129,6 @@ function createWindow() {
 
   mainWindow.loadFile(indexPath);
 
-  mainWindow.webContents.openDevTools();
-
   mainWindow.on("closed", () => {
     mainWindow = null;
   });
